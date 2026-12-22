@@ -129,12 +129,24 @@
       transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
     }
     .activity-card[data-activity-category="competitions-hackathons"] { border-inline-start-color: #D92D3A; }
+    .activity-card[data-activity-category="competition-achievement"] { border-inline-start-color: #D92D3A; }
     .activity-card[data-activity-category="workshops-events"] { border-inline-start-color: #007A3D; }
     .activity-card[data-activity-category="student-initiatives"] { border-inline-start-color: #C29A44; }
     .activity-card[data-activity-category="volunteering"] { border-inline-start-color: #54745B; }
     .activity-card[data-activity-category="collaborative-experiences"] { border-inline-start-color: #81705B; }
     .activity-card:hover,
     .activity-card:focus-within {
+      transform: translateY(-3px);
+      border-color: rgba(217, 45, 58, 0.55);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+    }
+    .certification-card {
+      border-inline-start: 3px solid #007A3D;
+      overflow-wrap: anywhere;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+    }
+    .certification-card:hover,
+    .certification-card:focus-within {
       transform: translateY(-3px);
       border-color: rgba(217, 45, 58, 0.55);
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
@@ -361,7 +373,8 @@
       border-inline-start: 3px solid #D92D3A;
     }
     #journal,
-    #activities { scroll-margin-top: 6rem; }
+    #activities,
+    #certifications { scroll-margin-top: 6rem; }
     .journal-prose {
       max-width: 72ch;
       overflow-wrap: anywhere;
@@ -456,6 +469,10 @@
       .activity-card:focus-within {
         transform: none;
       }
+      .certification-card:hover,
+      .certification-card:focus-within {
+        transform: none;
+      }
       .learning-entry:hover,
       .learning-entry:focus-within {
         transform: none;
@@ -496,6 +513,7 @@
       .site-header .nav-shell,
       .project-card,
       .activity-card,
+      .certification-card,
       .learning-entry,
       .project-art svg {
         transition-duration: 0.01ms !important;
@@ -504,6 +522,8 @@
       .project-card:focus-within,
       .activity-card:hover,
       .activity-card:focus-within,
+      .certification-card:hover,
+      .certification-card:focus-within,
       .learning-entry:hover,
       .learning-entry:focus-within {
         transform: none;
@@ -604,12 +624,13 @@
         </div>
       </a>
 
-      <nav aria-label="Primary Navigation" data-i18n-aria="primaryNav" class="hidden lg:flex items-center gap-gutter-lg">
+      <nav aria-label="Primary Navigation" data-i18n-aria="primaryNav" class="hidden lg:flex items-center gap-2 xl:gap-gutter-md">
         <a href="#about" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navAbout">Identity</a>
         <a href="#skills" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navSkills">Capabilities</a>
         <a href="#projects" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navProjects">Projects</a>
         <a href="#journal" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navJournal">Journal</a>
         <a href="#activities" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navActivities">Activities</a>
+        <a href="#certifications" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navCertifications">Certifications</a>
         <a href="#journey" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navExperience">Learning Journey</a>
         <a href="#contact" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navContact">Contact</a>
       </nav>
@@ -638,6 +659,7 @@
       <a href="#projects" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navProjects">Projects</a>
       <a href="#journal" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navJournal">Journal</a>
       <a href="#activities" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navActivities">Activities</a>
+      <a href="#certifications" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navCertifications">Certifications</a>
       <a href="#journey" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navExperience">Learning Journey</a>
       <a href="#contact" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navContact">Contact</a>
     </nav>
@@ -838,6 +860,25 @@
       <div id="activities-detail-view" hidden>
         <a href="#activities" class="inline-flex items-center gap-2 rounded-full border border-light-outline dark:border-dark-outline px-4 py-2 font-label text-label-md hover:border-palestinian-red" data-i18n="activitiesBack">← Back to Activities</a>
         <article id="activity-detail-content" tabindex="-1" class="theme-surface mt-gutter-lg rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-md sm:p-gutter-xl"></article>
+      </div>
+    </section>
+
+    <section id="certifications" data-reveal class="flex flex-col gap-gutter-lg scroll-mt-24">
+      <header class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-palestinian-green/15 font-label text-label-sm" data-i18n="certificationsEyebrow">Certifications</span>
+        <h2 tabindex="-1" class="font-headline text-display-lg-mobile lg:text-display-lg mt-gutter-sm" data-i18n="certificationsTitle">Verified learning and professional training.</h2>
+        <p class="font-body text-body-md text-light-surface-muted dark:text-dark-surface-muted mt-gutter-sm" data-i18n="certificationsIntro">A record of verified certificates and professional training achievements.</p>
+      </header>
+
+      <div id="certifications-list-view" class="flex flex-col gap-gutter-lg">
+        <div id="certifications-toolbar" hidden class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-md flex flex-col gap-gutter-md">
+          <div id="certifications-categories" role="group" aria-label="Filter certifications" data-i18n-aria="certificationsFilterLabel" class="flex flex-wrap gap-2"></div>
+          <p id="certifications-results-count" class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted"></p>
+        </div>
+        <p id="certifications-empty-state" class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-xl text-light-surface-muted dark:text-dark-surface-muted" data-i18n="certificationsEmpty">No verified certificates have been published yet.</p>
+        <div id="certifications-results-empty" hidden class="rounded-card border border-light-outline dark:border-dark-outline p-gutter-lg text-light-surface-muted dark:text-dark-surface-muted" data-i18n="certificationsNoResults">No certificates are available in this category.</div>
+        <p id="certifications-results-status" class="sr-only" aria-live="polite"></p>
+        <div id="certifications-grid" role="list" aria-label="Published certifications" data-i18n-aria="certificationsArchiveLabel" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"></div>
       </div>
     </section>
 

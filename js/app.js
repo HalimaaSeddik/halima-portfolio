@@ -9,6 +9,7 @@
   const markdownCache = new Map();
   const journalState = { language: "en", articles: [], category: "all", opener: null };
   const activityState = { language: "en", activities: [], category: "all", opener: null };
+  const certificationState = { language: "en", certifications: [], category: "all" };
 
   const uiTranslations = {
     en: {
@@ -22,6 +23,7 @@
       navProjects: "Projects",
       navJournal: "Journal",
       navActivities: "Activities",
+      navCertifications: "Certifications",
       navExperience: "Learning Journey",
       navContact: "Contact",
       skipToContent: "Skip to main content",
@@ -83,6 +85,7 @@
       activitiesCategoryInitiatives: "Student Initiatives",
       activitiesCategoryVolunteering: "Volunteering",
       activitiesCategoryCollaborative: "Collaborative Experiences",
+      activitiesCategoryAchievement: "Competition / Achievement",
       activitiesArchiveLabel: "Activity archive, newest first",
       activitiesEmpty: "No published activities yet. Confirmed experiences will appear here when ready.",
       activitiesNoResults: "No activities are available in this category.",
@@ -111,6 +114,27 @@
       demoLabel: "Live demo",
       activityContributionLabel: "My contribution",
       activityLessonsLabel: "Lessons learned",
+      certificationsEyebrow: "Verified credentials",
+      certificationsTitle: "Verified learning and professional training.",
+      certificationsIntro: "A record of verified certificates and professional training achievements.",
+      certificationsFilterLabel: "Filter certifications",
+      certificationsCategoryAll: "All categories",
+      certificationsCategoryAiMl: "Artificial Intelligence & Machine Learning",
+      certificationsCategoryDataScience: "Data Science",
+      certificationsCategorySoftware: "Software Development",
+      certificationsCategoryCloud: "Cloud Computing",
+      certificationsCategoryIot: "IoT & Embedded Systems",
+      certificationsCategoryOther: "Other Technical Training",
+      certificationsArchiveLabel: "Published certifications",
+      certificationsEmpty: "No verified certificates have been published yet.",
+      certificationsNoResults: "No certificates are available in this category.",
+      certificationsResultsCount: "{count} published certificates",
+      certificationsIssuedBy: "Issued by",
+      certificationsIssueDate: "Issued",
+      certificationsCredentialId: "Credential ID",
+      certificationsSkills: "Skills & topics",
+      certificationsViewCredential: "View credential",
+      certificationsViewCertificate: "View certificate document",
       journeyEyebrow: "05 / Learning Journey",
       journeyTitle: "Learning, one applied idea at a time.",
       journeyIntro: "A reflective view of my academic path, the ideas I am practicing, and the directions I hope to explore next.",
@@ -161,6 +185,7 @@
       navProjects: "Projets",
       navJournal: "Journal",
       navActivities: "Activités",
+      navCertifications: "Certifications",
       navExperience: "Parcours d’apprentissage",
       navContact: "Contact",
       skipToContent: "Aller au contenu principal",
@@ -222,6 +247,7 @@
       activitiesCategoryInitiatives: "Initiatives étudiantes",
       activitiesCategoryVolunteering: "Bénévolat",
       activitiesCategoryCollaborative: "Expériences collaboratives",
+      activitiesCategoryAchievement: "Concours / Réussite",
       activitiesArchiveLabel: "Archives des activités, des plus récentes aux plus anciennes",
       activitiesEmpty: "Aucune activité publiée pour le moment. Les expériences confirmées paraîtront ici lorsqu’elles seront prêtes.",
       activitiesNoResults: "Aucune activité n’est disponible dans cette catégorie.",
@@ -250,6 +276,27 @@
       demoLabel: "Démo",
       activityContributionLabel: "Ma contribution",
       activityLessonsLabel: "Leçons retenues",
+      certificationsEyebrow: "Titres vérifiés",
+      certificationsTitle: "Formations et apprentissages vérifiés.",
+      certificationsIntro: "Un aperçu des certificats vérifiés et des formations professionnelles.",
+      certificationsFilterLabel: "Filtrer les certifications",
+      certificationsCategoryAll: "Toutes les catégories",
+      certificationsCategoryAiMl: "Intelligence artificielle et apprentissage automatique",
+      certificationsCategoryDataScience: "Science des données",
+      certificationsCategorySoftware: "Développement logiciel",
+      certificationsCategoryCloud: "Informatique en nuage",
+      certificationsCategoryIot: "IoT et systèmes embarqués",
+      certificationsCategoryOther: "Autres formations techniques",
+      certificationsArchiveLabel: "Certifications publiées",
+      certificationsEmpty: "Aucun certificat vérifié n’a encore été publié.",
+      certificationsNoResults: "Aucun certificat n’est disponible dans cette catégorie.",
+      certificationsResultsCount: "{count} certificats publiés",
+      certificationsIssuedBy: "Organisme émetteur",
+      certificationsIssueDate: "Délivré le",
+      certificationsCredentialId: "Identifiant du titre",
+      certificationsSkills: "Compétences et sujets",
+      certificationsViewCredential: "Voir le titre",
+      certificationsViewCertificate: "Voir le document du certificat",
       journeyEyebrow: "05 / Parcours d’apprentissage",
       journeyTitle: "Apprendre, une idée mise en pratique à la fois.",
       journeyIntro: "Un regard réfléchi sur mon parcours académique, les idées que je mets en pratique et les domaines que j’espère explorer ensuite.",
@@ -300,6 +347,7 @@
       navProjects: "المشاريع",
       navJournal: "المجلة",
       navActivities: "الأنشطة",
+      navCertifications: "الشهادات والتكوينات",
       navExperience: "رحلة التعلّم",
       navContact: "تواصل",
       skipToContent: "انتقل إلى المحتوى الرئيسي",
@@ -361,6 +409,7 @@
       activitiesCategoryInitiatives: "المبادرات الطلابية",
       activitiesCategoryVolunteering: "التطوع",
       activitiesCategoryCollaborative: "التجارب التعاونية",
+      activitiesCategoryAchievement: "مسابقة / إنجاز",
       activitiesArchiveLabel: "أرشيف الأنشطة، من الأحدث إلى الأقدم",
       activitiesEmpty: "لا توجد أنشطة منشورة بعد. ستظهر التجارب المؤكدة هنا عند جاهزيتها.",
       activitiesNoResults: "لا توجد أنشطة متاحة ضمن هذه الفئة.",
@@ -389,6 +438,27 @@
       demoLabel: "عرض مباشر",
       activityContributionLabel: "مساهمتي",
       activityLessonsLabel: "ما تعلمته",
+      certificationsEyebrow: "اعتمادات موثقة",
+      certificationsTitle: "تعلم وتكوين مهني موثّق.",
+      certificationsIntro: "سجل للشهادات الموثقة وإنجازات التكوين المهني.",
+      certificationsFilterLabel: "تصفية الشهادات والتكوينات",
+      certificationsCategoryAll: "كل الفئات",
+      certificationsCategoryAiMl: "الذكاء الاصطناعي وتعلم الآلة",
+      certificationsCategoryDataScience: "علوم البيانات",
+      certificationsCategorySoftware: "تطوير البرمجيات",
+      certificationsCategoryCloud: "الحوسبة السحابية",
+      certificationsCategoryIot: "إنترنت الأشياء والأنظمة المضمنة",
+      certificationsCategoryOther: "تكوينات تقنية أخرى",
+      certificationsArchiveLabel: "الشهادات والتكوينات المنشورة",
+      certificationsEmpty: "لا توجد شهادات موثقة منشورة بعد.",
+      certificationsNoResults: "لا توجد شهادات متاحة ضمن هذه الفئة.",
+      certificationsResultsCount: "{count} شهادة منشورة",
+      certificationsIssuedBy: "الجهة المانحة",
+      certificationsIssueDate: "تاريخ الإصدار",
+      certificationsCredentialId: "معرّف الاعتماد",
+      certificationsSkills: "المهارات والموضوعات",
+      certificationsViewCredential: "عرض الاعتماد",
+      certificationsViewCertificate: "عرض مستند الشهادة",
       journeyEyebrow: "05 / رحلة التعلّم",
       journeyTitle: "نتعلّم، فكرةً نطبقها تلو الأخرى.",
       journeyIntro: "عرض تأملي لمساري الأكاديمي، وما أطبقه من أفكار، والاتجاهات التي أطمح إلى استكشافها لاحقًا.",
@@ -696,6 +766,7 @@
     renderSkills(safeLanguage);
     renderArticleData(safeLanguage);
     renderActivityData(safeLanguage);
+    renderCertificationsData(safeLanguage);
     renderLearningJourney(safeLanguage);
     updateThemeControl();
 
@@ -1361,8 +1432,250 @@
       });
   }
 
+  const certificationCategories = [
+    { id: "artificial-intelligence-machine-learning", key: "certificationsCategoryAiMl" },
+    { id: "data-science", key: "certificationsCategoryDataScience" },
+    { id: "software-development", key: "certificationsCategorySoftware" },
+    { id: "cloud-computing", key: "certificationsCategoryCloud" },
+    { id: "iot-embedded-systems", key: "certificationsCategoryIot" },
+    { id: "other-technical-training", key: "certificationsCategoryOther" }
+  ];
+
+  function getCertificationCategory(category) {
+    return certificationCategories.find(function (item) { return item.id === category; }) || null;
+  }
+
+  function parseCertificationDate(value) {
+    if (typeof value !== "string" || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)) return null;
+    const normalized = value.length === 4 ? value + "-01-01" :
+      value.length === 7 ? value + "-01" : value;
+    const date = new Date(normalized + "T12:00:00Z");
+    return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== normalized
+      ? null
+      : date;
+  }
+
+  function formatCertificationDate(value, language) {
+    if (!value) return "";
+    const date = parseCertificationDate(value);
+    if (!date) return "";
+    const locales = { en: "en-US", fr: "fr-FR", ar: "ar" };
+    const options = { timeZone: "UTC", year: "numeric" };
+    if (value.length > 4) options.month = "long";
+    if (value.length === 10) options.day = "numeric";
+    return new Intl.DateTimeFormat(locales[language] || locales.en, options).format(date);
+  }
+
+  function certificationTranslation(record, language) {
+    const translations = record.translations || {};
+    const complete = supportedLanguages.every(function (candidate) {
+      const item = translations[candidate];
+      return item && typeof item.title === "string" && item.title.trim() &&
+        typeof item.issuer === "string" && item.issuer.trim() &&
+        typeof item.description === "string" && item.description.trim() &&
+        (!item.skills || (Array.isArray(item.skills) && item.skills.every(function (skill) {
+          return typeof skill === "string";
+        })));
+    });
+    return complete ? translations[language] : null;
+  }
+
+  function safeCredentialLink(rawUrl) {
+    if (typeof rawUrl !== "string" || !rawUrl.trim()) return null;
+    try {
+      const url = new URL(rawUrl, document.baseURI);
+      if (url.protocol !== "https:" || url.username || url.password) return null;
+      return url.href;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function safeCertificatePreview(preview) {
+    if (!preview || (preview.type !== "image" && preview.type !== "pdf") ||
+        typeof preview.src !== "string" || !preview.src.trim()) return null;
+    try {
+      const url = new URL(preview.src, document.baseURI);
+      const root = preview.type === "image"
+        ? new URL("./assets/images/certificates/", document.baseURI)
+        : new URL("./assets/documents/certificates/", document.baseURI);
+      const extension = preview.type === "pdf" ? /\.pdf$/i : /\.(?:png|jpe?g|webp|avif)$/i;
+      if (url.origin !== window.location.origin || url.username || url.password ||
+          !url.pathname.startsWith(root.pathname) || !extension.test(url.pathname)) return null;
+      return { type: preview.type, href: url.href };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function renderCertificationCategories(language) {
+    const container = document.getElementById("certifications-categories");
+    if (!container) return;
+    const available = new Set(certificationState.certifications.map(function (item) { return item.record.category; }));
+    const categories = certificationCategories.filter(function (item) { return available.has(item.id); });
+    const buttons = [{ id: "all", key: "certificationsCategoryAll" }].concat(categories);
+    container.innerHTML = buttons.map(function (category) {
+      const active = certificationState.category === category.id;
+      return '<button type="button" data-certification-filter="' + escapeHtml(category.id) + '" aria-pressed="' + active +
+        '" class="rounded-full border px-4 py-2 font-label text-label-sm transition-colors ' +
+        (active
+          ? "border-palestinian-red bg-palestinian-red text-light-on-primary"
+          : "border-light-outline dark:border-dark-outline hover:border-palestinian-red") + '">' +
+        escapeHtml(ui(category.key, language)) + "</button>";
+    }).join("");
+  }
+
+  function renderCertificationCard(item, language) {
+    const record = item.record;
+    const translation = item.translation;
+    const category = getCertificationCategory(record.category);
+    const dateLabel = formatCertificationDate(record.issueDate, language);
+    const preview = safeCertificatePreview(record.preview);
+    const credentialUrl = safeCredentialLink(record.credentialUrl);
+    const credentialId = typeof record.credentialId === "string" ? record.credentialId.trim() : "";
+    const skills = Array.isArray(translation.skills)
+      ? translation.skills.filter(function (skill) { return skill.trim(); })
+      : [];
+    let previewMarkup = "";
+    if (preview && preview.type === "image") {
+      const alt = ui("certificationsViewCertificate", language) + ": " + translation.title + " — " + translation.issuer;
+      previewMarkup = '<a href="' + escapeHtml(preview.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        escapeHtml(alt) + '" class="block overflow-hidden rounded-xl border border-light-outline dark:border-dark-outline">' +
+        '<img src="' + escapeHtml(preview.href) + '" alt="' + escapeHtml(alt) +
+        '" loading="lazy" class="w-full max-h-56 object-contain bg-light-surface dark:bg-dark-surface-container"></a>';
+    } else if (preview && preview.type === "pdf") {
+      previewMarkup = '<a href="' + escapeHtml(preview.href) +
+        '" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-2 rounded-full border border-light-outline dark:border-dark-outline px-4 py-2 font-label text-label-sm hover:border-palestinian-red">' +
+        '<span class="material-symbols-outlined" aria-hidden="true">description</span>' +
+        escapeHtml(ui("certificationsViewCertificate", language)) + "</a>";
+    }
+    return '<article role="listitem" class="certification-card theme-surface min-w-0 rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-lg shadow-[0_14px_40px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.35)] flex flex-col gap-gutter-md" data-certification-category="' +
+      escapeHtml(record.category) + '">' +
+      previewMarkup +
+      '<div class="flex flex-wrap items-center justify-between gap-2"><span class="rounded-full bg-palestinian-green/10 px-3 py-1 font-label text-label-sm">' +
+      escapeHtml(category ? ui(category.key, language) : "") + '</span>' +
+      (dateLabel ? (record.issueDate.length === 10
+        ? '<time class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted" datetime="' +
+          escapeHtml(record.issueDate) + '">' + escapeHtml(dateLabel) + "</time>"
+        : '<span class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted">' + escapeHtml(dateLabel) + "</span>") : "") + "</div>" +
+      '<div class="min-w-0"><h3 class="font-headline text-headline-sm break-words">' + escapeHtml(translation.title.trim()) +
+      '</h3><p class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted mt-2">' +
+      escapeHtml(ui("certificationsIssuedBy", language)) + ": " + escapeHtml(translation.issuer.trim()) + "</p>" +
+      '<p class="font-body text-body-sm mt-gutter-sm">' + escapeHtml(translation.description.trim()) + "</p>" +
+      (skills.length ? '<div class="mt-gutter-sm"><h4 class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted">' +
+        escapeHtml(ui("certificationsSkills", language)) + '</h4><ul class="mt-2 flex flex-wrap gap-2">' +
+        skills.map(function (skill) {
+          return '<li class="rounded-full border border-light-outline dark:border-dark-outline px-3 py-1 font-label text-label-sm break-words">' +
+            escapeHtml(skill.trim()) + "</li>";
+        }).join("") + "</ul></div>" : "") +
+      (credentialId ? '<p class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted mt-2 break-all"><strong>' +
+        escapeHtml(ui("certificationsCredentialId", language)) + ":</strong> " + escapeHtml(credentialId) + "</p>" : "") +
+      '</div>' + (credentialUrl
+        ? '<a href="' + escapeHtml(credentialUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-2 rounded-full border border-light-outline dark:border-dark-outline px-4 py-2 font-label text-label-sm hover:border-palestinian-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-palestinian-red">' +
+          escapeHtml(ui("certificationsViewCredential", language)) +
+          '<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>'
+        : "") + "</article>";
+  }
+
+  function renderCertificationsList(language) {
+    const toolbar = document.getElementById("certifications-toolbar");
+    const emptyState = document.getElementById("certifications-empty-state");
+    const noResults = document.getElementById("certifications-results-empty");
+    const count = document.getElementById("certifications-results-count");
+    const status = document.getElementById("certifications-results-status");
+    const container = document.getElementById("certifications-grid");
+    if (!toolbar || !emptyState || !noResults || !count || !status || !container) return;
+    const matching = certificationState.certifications.filter(function (item) {
+      return certificationState.category === "all" || item.record.category === certificationState.category;
+    });
+    const locale = { en: "en-US", fr: "fr-FR", ar: "ar" }[language] || "en-US";
+    const number = new Intl.NumberFormat(locale).format(matching.length);
+    const countText = ui("certificationsResultsCount", language).replace("{count}", number);
+    toolbar.hidden = certificationState.certifications.length === 0;
+    emptyState.hidden = certificationState.certifications.length > 0;
+    noResults.hidden = certificationState.certifications.length === 0 || matching.length > 0;
+    count.textContent = countText;
+    status.textContent = countText;
+    container.innerHTML = matching.map(function (item) { return renderCertificationCard(item, language); }).join("");
+  }
+
+  function renderCertificationsData(language) {
+    const categories = document.getElementById("certifications-categories");
+    if (!categories) return;
+    certificationState.language = language;
+    const seenIds = new Set();
+    const seenSlugs = new Set();
+    certificationState.certifications = (Array.isArray(content.certifications) ? content.certifications : [])
+      .filter(function (record) {
+        if (!record || record.status !== "published") return false;
+        if (record.verified !== true) {
+          console.error("Skipping a published certification that is not explicitly verified.", record.id);
+          return false;
+        }
+        if (typeof record.id !== "string" || !record.id.trim() ||
+            typeof record.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.slug) ||
+            seenIds.has(record.id) || seenSlugs.has(record.slug) ||
+            !getCertificationCategory(record.category) ||
+            (record.issueDate !== null && record.issueDate !== undefined && !parseCertificationDate(record.issueDate))) {
+          console.error("Skipping a published certification with incomplete or invalid metadata.", record.id);
+          return false;
+        }
+        seenIds.add(record.id);
+        seenSlugs.add(record.slug);
+        if (record.credentialUrl && !safeCredentialLink(record.credentialUrl)) {
+          console.warn("Ignoring an invalid certification credential URL.", record.id);
+        }
+        if (record.credentialId !== undefined && record.credentialId !== null &&
+            typeof record.credentialId !== "string") {
+          console.warn("Ignoring an invalid certification credential ID.", record.id);
+        }
+        if (record.preview && !safeCertificatePreview(record.preview)) {
+          console.warn("Ignoring an invalid certification preview.", record.id);
+        }
+        return true;
+      })
+      .map(function (record) {
+        const translation = certificationTranslation(record, language);
+        if (!translation) {
+          console.error("Skipping a published certification without complete English, French, and Arabic content.", record.id);
+          return null;
+        }
+        return { record: record, translation: translation };
+      })
+      .filter(Boolean)
+      .sort(function (a, b) { return String(b.record.issueDate || "").localeCompare(String(a.record.issueDate || "")); });
+
+    if (certificationState.category !== "all" &&
+        !certificationState.certifications.some(function (item) { return item.record.category === certificationState.category; })) {
+      certificationState.category = "all";
+    }
+    renderCertificationCategories(language);
+    renderCertificationsList(language);
+  }
+
+  function setupCertifications() {
+    const categories = document.getElementById("certifications-categories");
+    if (!categories) return;
+    categories.addEventListener("click", function (event) {
+      const button = event.target instanceof Element ? event.target.closest("button[data-certification-filter]") : null;
+      if (!button) return;
+      certificationState.category = button.getAttribute("data-certification-filter") || "all";
+      categories.querySelectorAll("button[data-certification-filter]").forEach(function (item) {
+        const active = item === button;
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+        item.classList.toggle("border-palestinian-red", active);
+        item.classList.toggle("bg-palestinian-red", active);
+        item.classList.toggle("text-light-on-primary", active);
+        item.classList.toggle("border-light-outline", !active);
+        item.classList.toggle("dark:border-dark-outline", !active);
+      });
+      renderCertificationsList(getLanguage());
+    });
+  }
+
   const activityCategories = [
     { id: "competitions-hackathons", key: "activitiesCategoryCompetitions" },
+    { id: "competition-achievement", key: "activitiesCategoryAchievement" },
     { id: "workshops-events", key: "activitiesCategoryWorkshops" },
     { id: "student-initiatives", key: "activitiesCategoryInitiatives" },
     { id: "volunteering", key: "activitiesCategoryVolunteering" },
@@ -1374,9 +1687,11 @@
   }
 
   function parseActivityDate(value) {
-    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-    const date = new Date(value + "T12:00:00Z");
-    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return null;
+    if (typeof value !== "string" || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)) return null;
+    const normalized = value.length === 4 ? value + "-01-01" :
+      value.length === 7 ? value + "-01" : value;
+    const date = new Date(normalized + "T12:00:00Z");
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== normalized) return null;
     return date;
   }
 
@@ -1393,12 +1708,11 @@
     const range = activityDateRange(value);
     if (!range) return "";
     const locales = { en: "en-US", fr: "fr-FR", ar: "ar" };
-    const formatter = new Intl.DateTimeFormat(locales[language] || locales.en, {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      timeZone: "UTC"
-    });
+    const options = { year: "numeric", timeZone: "UTC" };
+    const startValue = range.startValue;
+    if (startValue.length > 4) options.month = "long";
+    if (startValue.length === 10) options.day = "numeric";
+    const formatter = new Intl.DateTimeFormat(locales[language] || locales.en, options);
     const start = formatter.format(range.start);
     return range.startValue === range.endValue ? start : start + " – " + formatter.format(range.end);
   }
@@ -1498,6 +1812,7 @@
     const dateLabel = formatActivityDate(record.date, language);
     const organization = localized(record.organization, language);
     const location = localized(record.location, language);
+    const highlight = localized(record.highlight, language);
     const meta = [organization, location, translation.role].filter(Boolean);
     const photo = (Array.isArray(record.photos) ? record.photos : [])
       .map(function (item) { return activityPhotoMarkup(item, activity, language, false); })
@@ -1505,9 +1820,13 @@
     return '<article role="listitem" class="activity-card journal-card theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-lg shadow-[0_14px_40px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.35)] flex flex-col gap-gutter-md" data-activity-category="' +
       escapeHtml(record.category) + '">' +
       (photo ? '<div class="activity-card-media">' + photo + "</div>" : "") +
-      '<div class="flex flex-wrap items-center justify-between gap-2"><span class="rounded-full bg-palestinian-green/10 px-3 py-1 font-label text-label-sm">' +
-      escapeHtml(category ? ui(category.key, language) : "") + '</span><time class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted" datetime="' +
-      escapeHtml(activity.dates.startValue) + '">' + escapeHtml(dateLabel) + "</time></div>" +
+      '<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-palestinian-green/10 px-3 py-1 font-label text-label-sm">' +
+      escapeHtml(category ? ui(category.key, language) : "") + "</span>" +
+      (highlight ? '<span class="rounded-full bg-palestinian-red/10 px-3 py-1 font-label text-label-sm text-palestinian-red">' + escapeHtml(highlight) + "</span>" : "") +
+      "</div>" + (activity.dates.startValue.length === 10 && activity.dates.endValue.length === 10
+        ? '<time class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted" datetime="' +
+          escapeHtml(activity.dates.startValue) + '">' + escapeHtml(dateLabel) + "</time>"
+        : '<span class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted">' + escapeHtml(dateLabel) + "</span>") + "</div>" +
       '<div><h3 class="font-headline text-headline-sm"><a class="hover:text-palestinian-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-palestinian-red" href="#activities/' +
       encodeURIComponent(record.slug) + '" aria-label="' + escapeHtml(ui("activitiesViewDetails", language) + ": " + translation.title) + '">' +
       escapeHtml(translation.title) + "</a></h3>" +
@@ -1576,6 +1895,7 @@
     const dateLabel = formatActivityDate(record.date, language);
     const organization = localized(record.organization, language);
     const location = localized(record.location, language);
+    const highlight = localized(record.highlight, language);
     const category = getActivityCategory(record.category);
     const metadataFields = [
       { label: ui("activitiesOrganizationLabel", language), value: organization },
@@ -1610,7 +1930,9 @@
     document.getElementById("activity-detail-content").innerHTML =
       '<header><p class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted">' +
       escapeHtml([categoryLabel, dateLabel].filter(Boolean).join(" · ")) +
-      '</p><h1 id="activity-detail-title" tabindex="-1" class="font-headline text-headline-lg sm:text-display-md mt-gutter-sm">' +
+      "</p>" + (highlight
+        ? '<p class="inline-flex rounded-full bg-palestinian-red/10 px-3 py-1 font-label text-label-sm text-palestinian-red mt-gutter-sm">' + escapeHtml(highlight) + "</p>"
+        : "") + '<h1 id="activity-detail-title" tabindex="-1" class="font-headline text-headline-lg sm:text-display-md mt-gutter-sm">' +
       escapeHtml(translation.title) + '</h1><p class="font-body text-body-lg text-light-surface-muted dark:text-dark-surface-muted mt-gutter-md">' +
       escapeHtml(translation.description) + "</p></header>" + metadata +
       activityDetailSection(ui("activityContributionLabel", language), translation.contribution) +
@@ -1921,6 +2243,7 @@
   setupFilters();
   setupJournal();
   setupActivities();
+  setupCertifications();
   setupLearningJourney();
   setupScrollEnhancements();
   applyTheme(html.classList.contains("dark"));

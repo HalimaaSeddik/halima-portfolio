@@ -71,10 +71,14 @@ This repository contains my personal portfolio website.
 - Multilingual: English, French, and Arabic.
 - Responsive design.
 - Dark and light themes.
-- Project showcases and learning journey.
+- Project showcases, verified certifications, activities, and learning journey.
 - Palestinian-inspired visual identity.
 
 Built with: HTML · CSS · JavaScript · Tailwind CSS
+
+Certificates are managed in `js/content-data.js` in the `certifications` array.
+Keep new records as drafts while incomplete; only records marked with both
+`status: "published"` and `verified: true` are shown publicly.
 
 [Visit the live portfolio](https://HalimaaSeddik.github.io/halima-portfolio/)
 

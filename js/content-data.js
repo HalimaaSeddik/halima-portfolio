@@ -197,12 +197,149 @@ window.PORTFOLIO_CONTENT = {
   // markdownFile paths must stay under content/articles/<slug>/.
   // Only fully translated, dated records with status "published" are rendered.
   articles: [],
-  // Activity records use unique id/slug, category, status, date (YYYY-MM-DD or
-  // {start,end}), optional translated organization/location, photos:[{src,alt,
+  // Certificate records use unique id/slug, status (draft/published), verified
+  // (true required for display), category, issueDate (YYYY, YYYY-MM, YYYY-MM-DD,
+  // or null), optional credentialUrl, credentialId and preview:{type:"image"|"pdf",
+  // src}. Image/PDF previews must be under assets/images/certificates/ or
+  // assets/documents/certificates/, respectively. Translations are
+  // {en,fr,ar:{title,issuer,description,skills:[...]}}. Only complete,
+  // verified records with status "published" are rendered.
+  certifications: [
+
+{
+  id: "example-ml-certificate",
+  slug: "example-ml-certificate",
+  status: "draft",
+  verified: false,
+  category: "artificial-intelligence-machine-learning",
+  issueDate: "2025-06-15",
+  credentialUrl: "https://credentials.example.org/verify/example-id",
+  credentialId: "EXAMPLE-123",
+  preview: {
+    type: "pdf",
+    src: "./assets/certificates/example-ml-certificate.pdf"
+  },
+  translations: {
+    en: {
+      title: "Example Machine Learning Certificate",
+      issuer: "Example Institute",
+      description: "Example description of the verified training.",
+      skills: ["Machine Learning", "Model Evaluation"]
+    },
+    fr: {
+      title: "Certificat exemple en apprentissage automatique",
+      issuer: "Example Institute",
+      description: "Exemple de description de la formation vérifiée.",
+      skills: ["Apprentissage automatique", "Évaluation des modèles"]
+    },
+    ar: {
+      title: "شهادة تجريبية في تعلم الآلة",
+      issuer: "Example Institute",
+      description: "وصف تجريبي للتكوين الموثق.",
+      skills: ["تعلم الآلة", "تقييم النماذج"]
+    }
+  }
+},
+//certeficate 1
+{
+  id: "datacamp-ai-engineering-langchain",
+  slug: "datacamp-ai-engineering-langchain",
+  status: "published",
+  verified: true,
+  category: "artificial-intelligence-machine-learning",
+  issueDate: "2026-10-29",
+
+  credentialUrl: "https://www.datacamp.com/statement-of-accomplishment/track/dc9857daec15fa27f408a13578a30eaa4bd9dc73?raw=1",
+
+  credentialId: "977,053",
+ preview: {
+    type: "pdf",
+    src: "./assets/certificates/datacamp-ai-engineering-langchain.pdf"
+  },
+  translations: {
+    en: {
+      title: "AI Engineering with LangChain",
+      issuer: "DataCamp",
+      description: "Successfully completed the AI Engineering with LangChain learning track, with a total duration of 15 hours.",
+      skills: [
+        "AI Engineering",
+        "LangChain",
+        "LLM Application Development"
+      ]
+    },
+
+    fr: {
+      title: "Ingénierie de l'IA avec LangChain",
+      issuer: "DataCamp",
+      description: "Parcours de formation AI Engineering with LangChain terminé avec succès, pour une durée totale de 15 heures.",
+      skills: [
+        "Ingénierie de l'IA",
+        "LangChain",
+        "Développement d'applications LLM"
+      ]
+    },
+
+    ar: {
+      title: "هندسة الذكاء الاصطناعي باستخدام LangChain",
+      issuer: "DataCamp",
+      description: "إتمام مسار تعليمي في هندسة الذكاء الاصطناعي باستخدام LangChain بنجاح، بمدة إجمالية قدرها 15 ساعة.",
+      skills: [
+        "هندسة الذكاء الاصطناعي",
+        "LangChain",
+        "تطوير تطبيقات النماذج اللغوية الكبيرة"
+      ]
+    }
+  }
+}
+
+
+
+
+
+
+
+  ],
+  // Activity records use unique id/slug, category, status, date (YYYY, YYYY-MM,
+  // YYYY-MM-DD or {start,end}), optional translated organization/location,
+  // highlight, photos:[{src,alt,
   // caption}], verified links, related project/article slugs, and translations
   // {en,fr,ar:{title,description,role,contribution,lessonsLearned}}. Published
   // records need a valid date, category, translated title, and description.
-  activities: [],
+  activities: [
+    {
+      id: "datalab-2026-second-place",
+      slug: "datalab-2026-second-place",
+      category: "competition-achievement",
+      status: "published",
+      date: "2026",
+      highlight: {
+        en: "Second Place",
+        fr: "Deuxième place",
+        ar: "المركز الثاني"
+      },
+      photos: [
+      {
+        src: "assets/images/activities/datalab-2026-team.jpg",
+        alt: "DataLab 2026 team during the competition",
+        caption: "A memorable moment from DataLab 2026."
+      }
+    ],
+      translations: {
+        en: {
+          title: "DataLab 2026 — Second Place",
+          description: "Achieved second place as part of a three-member team in DataLab 2026, a competition featuring five Data Science and Machine Learning challenges. The experience involved collaborative problem-solving, experimentation with machine learning models, and evaluating different approaches across multiple challenges."
+        },
+        fr: {
+          title: "DataLab 2026 — Deuxième place",
+          description: "Nous avons obtenu la deuxième place au sein d’une équipe de trois personnes lors de DataLab 2026, une compétition composée de cinq défis en science des données et en apprentissage automatique. Cette expérience a mobilisé la résolution collaborative de problèmes, l’expérimentation de modèles d’apprentissage automatique et l’évaluation de différentes approches sur plusieurs défis."
+        },
+        ar: {
+          title: "DataLab 2026 — المركز الثاني",
+          description: "حققتُ المركز الثاني ضمن فريق مكوّن من ثلاثة أعضاء في DataLab 2026، وهي مسابقة تضمنت خمسة تحديات في علوم البيانات وتعلم الآلة. شملت التجربة حل المشكلات بالتعاون، وتجربة نماذج تعلم الآلة، وتقييم أساليب مختلفة عبر تحديات متعددة."
+        }
+      }
+    }
+  ],
   // Learning items use unique id/slug, category (academic, milestone,
   // exploring, future-direction), publication status (draft/published),
   // progress (learning, practicing, applied, exploring, future), optional
