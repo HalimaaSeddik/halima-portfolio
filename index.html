@@ -1,0 +1,918 @@
+<!DOCTYPE html><html lang="en" dir="ltr" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halima Seddik — AI & Data Science Portfolio</title>
+  <meta name="description" content="Portfolio of Halima Seddik, an ESTIN 2CS student in Artificial Intelligence and Data Science and software development.">
+  <meta name="author" content="Halima Seddik">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta property="og:title" content="Halima Seddik — AI & Data Science Portfolio">
+  <meta property="og:description" content="Explore verified AI, data science and software projects by Halima Seddik.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Halima Seddik Portfolio">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Halima Seddik — AI & Data Science Portfolio">
+  <meta name="twitter:description" content="Explore verified AI, data science and software projects by Halima Seddik.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("hs_modern_theme");
+      document.documentElement.classList.toggle("dark", savedTheme ? savedTheme === "dark" : true);
+    } catch (_) {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .skip-link {
+      position: fixed;
+      inset-block-start: 1rem;
+      inset-inline-start: 1rem;
+      z-index: 100;
+      transform: translateY(-200%);
+      border: 1px solid #D8D2C5;
+      border-radius: 9999px;
+      background: #FAF7F2;
+      color: #171717;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .dark .skip-link {
+      border-color: #44484F;
+      background: #17191C;
+      color: #F3EEE3;
+    }
+    html[dir="rtl"] body,
+    html[dir="rtl"] .font-headline,
+    html[dir="rtl"] .font-body,
+    html[dir="rtl"] .font-title,
+    html[dir="rtl"] .font-label {
+      font-family: "IBM Plex Sans Arabic", sans-serif !important;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+    .star-twinkle { animation: twinkle 4.5s ease-in-out infinite; }
+    .star-twinkle-slow { animation: twinkle 7s ease-in-out infinite; }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-soft { animation: floatSoft 6s ease-in-out infinite; }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .animate-ken-burns { animation: kenBurns 30s ease-in-out infinite; }
+
+    html[data-motion="reduced"] .star-twinkle,
+    html[data-motion="reduced"] .star-twinkle-slow,
+    html[data-motion="reduced"] .animate-float-soft,
+    html[data-motion="reduced"] .animate-ken-burns {
+      animation: none !important;
+      transform: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .star-twinkle, .star-twinkle-slow, .animate-float-soft, .animate-ken-burns {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+    :focus-visible {
+      outline: 3px solid #D92D3A;
+      outline-offset: 3px;
+    }
+    .project-dialog {
+      width: min(680px, calc(100vw - 32px));
+      max-height: calc(100vh - 32px);
+      border: 1px solid #D8D2C5;
+      border-radius: 24px;
+      background: #FAF7F2;
+      color: #171717;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      padding: 0;
+      overflow: auto;
+    }
+    .dark .project-dialog {
+      border-color: #2C3036;
+      background: #17191C;
+      color: #F3EEE3;
+    }
+    .project-dialog::backdrop {
+      background: rgba(14, 16, 18, 0.72);
+      backdrop-filter: blur(6px);
+    }
+    body,
+    .theme-surface,
+    .site-header .nav-shell,
+    .project-card {
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+    }
+    .project-card {
+      transform: translateY(0);
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+    }
+    .activity-card {
+      min-width: 0;
+      border-inline-start: 3px solid #007A3D;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+    }
+    .activity-card[data-activity-category="competitions-hackathons"] { border-inline-start-color: #D92D3A; }
+    .activity-card[data-activity-category="workshops-events"] { border-inline-start-color: #007A3D; }
+    .activity-card[data-activity-category="student-initiatives"] { border-inline-start-color: #C29A44; }
+    .activity-card[data-activity-category="volunteering"] { border-inline-start-color: #54745B; }
+    .activity-card[data-activity-category="collaborative-experiences"] { border-inline-start-color: #81705B; }
+    .activity-card:hover,
+    .activity-card:focus-within {
+      transform: translateY(-3px);
+      border-color: rgba(217, 45, 58, 0.55);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+    }
+    .learning-group {
+      min-width: 0;
+      align-self: start;
+    }
+    .journey-groups {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    @media (min-width: 1024px) {
+      .journey-groups {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        grid-template-areas:
+          "academic milestones"
+          "exploring milestones"
+          "direction milestones";
+        align-items: start;
+      }
+      #journey-academic-group { grid-area: academic; }
+      #journey-milestones-group { grid-area: milestones; }
+      #journey-exploring-group { grid-area: exploring; }
+      #journey-direction-group { grid-area: direction; }
+    }
+    .learning-timeline {
+      position: relative;
+      display: grid;
+      gap: 12px;
+      padding-inline-start: 28px;
+      list-style: none;
+    }
+    .learning-timeline::before {
+      position: absolute;
+      inset-block: 10px;
+      inset-inline-start: 6px;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, rgba(0, 122, 61, 0.55), rgba(217, 45, 58, 0.22));
+      content: "";
+    }
+    .learning-timeline-item {
+      position: relative;
+      min-width: 0;
+    }
+    .learning-entry {
+      position: relative;
+      min-width: 0;
+      border-inline-start: 3px solid #007A3D;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+    }
+    .learning-entry::before {
+      position: absolute;
+      inset-block-start: 19px;
+      inset-inline-start: -28px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #F3EEE3;
+      border-radius: 50%;
+      background: #007A3D;
+      box-shadow: 0 0 0 2px #007A3D;
+      content: "";
+    }
+    .dark .learning-entry::before {
+      border-color: #17191C;
+    }
+    .learning-entry[data-progress="practicing"]::before { background: #D92D3A; box-shadow: 0 0 0 2px #D92D3A; }
+    .learning-entry[data-progress="exploring"]::before { background: #C29A44; box-shadow: 0 0 0 2px #C29A44; }
+    .learning-entry[data-progress="future"]::before { background: #81705B; box-shadow: 0 0 0 2px #81705B; }
+    .learning-entry:hover,
+    .learning-entry:focus-within {
+      transform: translateY(-2px);
+      border-color: rgba(217, 45, 58, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+    .learning-status {
+      color: #075c32;
+      background: rgba(0, 122, 61, 0.12);
+    }
+    .learning-entry[data-progress="practicing"] .learning-status,
+    .learning-entry[data-progress="exploring"] .learning-status {
+      color: #8d5f00;
+      background: rgba(194, 154, 68, 0.17);
+    }
+    .learning-entry[data-progress="future"] .learning-status {
+      color: #625647;
+      background: rgba(129, 112, 91, 0.15);
+    }
+    .dark .learning-status { color: #a6e2bb; }
+    .dark .learning-entry[data-progress="practicing"] .learning-status,
+    .dark .learning-entry[data-progress="exploring"] .learning-status { color: #f0d48a; }
+    .dark .learning-entry[data-progress="future"] .learning-status { color: #d3c4ae; }
+    .learning-related-link {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      text-align: start;
+    }
+    .project-card:hover,
+    .project-card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(217, 45, 58, 0.55);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.14);
+    }
+    .dark .project-card:hover,
+    .dark .project-card:focus-within {
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48);
+    }
+    .project-visual {
+      margin: 12px 12px 0;
+    }
+    .project-art {
+      position: relative;
+      height: 164px;
+      overflow: hidden;
+      border: 1px solid rgba(243, 238, 227, 0.16);
+      border-radius: 20px;
+      background-color: #17191c;
+      background-image: linear-gradient(135deg, rgba(217, 45, 58, 0.13), transparent 48%, rgba(0, 122, 61, 0.16));
+    }
+    .project-art::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      opacity: 0.12;
+      background-image: repeating-linear-gradient(45deg, transparent 0 17px, rgba(243, 238, 227, 0.16) 18px 19px, transparent 20px 35px);
+      mask-image: linear-gradient(120deg, transparent 15%, #000 65%);
+    }
+    .project-art svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover .project-art svg,
+    .project-card:focus-within .project-art svg {
+      transform: scale(1.035);
+    }
+    .project-visual figcaption {
+      padding: 8px 4px 0;
+      color: #77736b;
+      font: 600 10px/1.4 Inter, sans-serif;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .dark .project-visual figcaption {
+      color: #aaa69d;
+    }
+    html[dir="rtl"] .project-visual figcaption {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .skill-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid #D8D2C5;
+      border-radius: 18px;
+      background: #F3EEE3;
+    }
+    .dark .skill-card {
+      border-color: #2C3036;
+      background: #22252A;
+    }
+    .skill-icon {
+      color: #D92D3A;
+      font-size: 24px;
+      line-height: 1;
+    }
+    .skill-card:nth-child(2) .skill-icon {
+      color: #007A3D;
+    }
+    .skill-card:nth-child(3) .skill-icon {
+      color: #a7a092;
+    }
+    .skill-card:nth-child(4) .skill-icon {
+      color: #007A3D;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skill-chip {
+      max-width: 100%;
+      padding: 4px 8px;
+      border: 1px solid #D8D2C5;
+      border-radius: 999px;
+      color: #4f4b44;
+      background: rgba(255, 255, 255, 0.58);
+      font: 500 11px/1.35 Inter, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .dark .skill-chip {
+      border-color: #383c43;
+      color: #e4dfd4;
+      background: rgba(14, 16, 18, 0.42);
+    }
+    html[dir="rtl"] .skill-chip {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+    .site-header nav a[aria-current="location"] {
+      color: #D92D3A;
+      text-decoration: underline;
+      text-decoration-color: rgba(217, 45, 58, 0.55);
+      text-underline-offset: 7px;
+    }
+    .journal-card {
+      min-width: 0;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+    }
+    .journal-card:hover,
+    .journal-card:focus-within {
+      transform: translateY(-3px);
+      border-color: rgba(217, 45, 58, 0.55);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+    }
+    .journal-featured {
+      border-inline-start: 3px solid #D92D3A;
+    }
+    #journal,
+    #activities { scroll-margin-top: 6rem; }
+    .journal-prose {
+      max-width: 72ch;
+      overflow-wrap: anywhere;
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+    .journal-prose > * + * {
+      margin-top: 1.1em;
+    }
+    .journal-prose h2,
+    .journal-prose h3,
+    .journal-prose h4 {
+      margin-top: 2em;
+      font-family: "Space Grotesk", "IBM Plex Sans Arabic", sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    .journal-prose h2 { font-size: 1.65rem; }
+    .journal-prose h3 { font-size: 1.35rem; }
+    .journal-prose h4 { font-size: 1.15rem; }
+    .journal-prose ul,
+    .journal-prose ol {
+      padding-inline-start: 1.5rem;
+    }
+    .journal-prose ul { list-style: disc; }
+    .journal-prose ol { list-style: decimal; }
+    .journal-prose li + li { margin-top: 0.35em; }
+    .journal-prose blockquote {
+      border-inline-start: 3px solid #007A3D;
+      padding: 0.75rem 1rem;
+      border-start-end-radius: 12px;
+      border-end-end-radius: 12px;
+      color: #666158;
+      background: rgba(0, 122, 61, 0.07);
+    }
+    .dark .journal-prose blockquote {
+      color: #d3cec3;
+      background: rgba(0, 122, 61, 0.12);
+    }
+    .journal-prose code {
+      padding: 0.12em 0.35em;
+      border: 1px solid rgba(120, 115, 105, 0.25);
+      border-radius: 6px;
+      background: rgba(120, 115, 105, 0.09);
+      font: 0.88em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .journal-prose pre {
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 1rem;
+      border: 1px solid #D8D2C5;
+      border-radius: 14px;
+      background: #f0ece4;
+      color: #222;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: plaintext;
+    }
+    .dark .journal-prose pre {
+      border-color: #383c43;
+      background: #111315;
+      color: #f3eee3;
+    }
+    .journal-prose pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: 0.9rem;
+    }
+    .journal-prose img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+      border: 1px solid #D8D2C5;
+      border-radius: 16px;
+    }
+    .journal-prose a {
+      color: #b51f2b;
+      text-decoration: underline;
+      text-decoration-color: rgba(217, 45, 58, 0.45);
+      text-underline-offset: 3px;
+    }
+    .dark .journal-prose a { color: #ff8990; }
+    @media (max-width: 640px) {
+      .journal-card:hover,
+      .journal-card:focus-within {
+        transform: none;
+      }
+      .activity-card:hover,
+      .activity-card:focus-within {
+        transform: none;
+      }
+      .learning-entry:hover,
+      .learning-entry:focus-within {
+        transform: none;
+      }
+      .journal-prose { font-size: 1rem; }
+      .journal-prose h2 { font-size: 1.4rem; }
+      .journal-prose h3 { font-size: 1.2rem; }
+    }
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+    html.has-scroll-reveal [data-reveal]:not(.is-revealed) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    html.has-scroll-reveal [data-reveal] {
+      transition: opacity 420ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-motion="reduced"] [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.has-scroll-reveal [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      body,
+      .theme-surface,
+      .site-header .nav-shell,
+      .project-card,
+      .activity-card,
+      .learning-entry,
+      .project-art svg {
+        transition-duration: 0.01ms !important;
+      }
+      .project-card:hover,
+      .project-card:focus-within,
+      .activity-card:hover,
+      .activity-card:focus-within,
+      .learning-entry:hover,
+      .learning-entry:focus-within {
+        transform: none;
+      }
+    }
+    .portrait-stage {
+      position: relative;
+      display: grid;
+      min-height: 280px;
+      height: clamp(280px, 31vw, 350px);
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, #f3eee3, #ddd5c5 58%, #b7c4b1);
+    }
+    .portrait-stage::before {
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(23, 23, 23, 0.16);
+      border-radius: 18px;
+      pointer-events: none;
+      content: "";
+    }
+    .portrait-stage svg {
+      width: 100%;
+      height: 100%;
+    }
+    .portrait-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .portrait-note {
+      padding-top: 8px;
+      color: rgba(243, 238, 227, 0.58);
+      font: 500 11px/1.4 Inter, sans-serif;
+    }
+    html[dir="rtl"] .portrait-note {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+    @media (max-width: 640px) {
+      .project-card:hover,
+      .project-card:focus-within {
+        transform: none;
+      }
+    }
+    @media (max-width: 400px) {
+      header.site-header { padding-inline: 8px; }
+      header.site-header .nav-shell { padding-inline: 8px; gap: 4px; }
+      .site-brand { gap: 6px; min-width: 0; }
+      .site-brand-sub { display: none; }
+      .site-header-controls { gap: 4px; }
+      .site-header-controls .lang-btn { padding-inline: 6px; }
+    }
+  </style>
+  <link rel="stylesheet" href="./assets/css/tailwind.css">
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-section-reveal selection:bg-palestinian-red selection:text-light-on-primary">
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Dark Mode Starry Night & Ambient Palestinian Glows -->
+  <div aria-hidden="true" class="hidden dark:block fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Ambient Red & Green Radial Glows -->
+    <div class="absolute -top-32 -start-24 w-[520px] h-[520px] rounded-full bg-palestinian-red/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -end-24 w-[480px] h-[480px] rounded-full bg-palestinian-green/15 blur-3xl"></div>
+    <!-- Subtle Starfield + Crescent Moon -->
+    <svg class="w-full h-full opacity-75" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="8%" cy="14%" r="1.2" fill="#F3EEE3" class="star-twinkle"></circle>
+      <circle cx="18%" cy="28%" r="1" fill="#F3EEE3" class="star-twinkle-slow"></circle>
+      <circle cx="29%" cy="9%" r="1.4" fill="#F3EEE3" class="star-twinkle"></circle>
+      <circle cx="44%" cy="19%" r="1" fill="#F3EEE3" class="star-twinkle-slow"></circle>
+      <circle cx="58%" cy="11%" r="1.3" fill="#F3EEE3" class="star-twinkle"></circle>
+      <circle cx="72%" cy="24%" r="1" fill="#F3EEE3" class="star-twinkle-slow"></circle>
+      <circle cx="84%" cy="13%" r="1.5" fill="#F3EEE3" class="star-twinkle"></circle>
+      <circle cx="92%" cy="32%" r="1.1" fill="#F3EEE3" class="star-twinkle-slow"></circle>
+      <circle cx="12%" cy="56%" r="1.2" fill="#F3EEE3" class="star-twinkle-slow"></circle>
+      <circle cx="37%" cy="68%" r="1" fill="#F3EEE3" class="star-twinkle"></circle>
+      <circle cx="63%" cy="74%" r="1.3" fill="#F3EEE3" class="star-twinkle-slow"></circle>
+      <circle cx="88%" cy="62%" r="1.1" fill="#F3EEE3" class="star-twinkle"></circle>
+      <!-- Delicate Crescent Moon -->
+      <path d="M90 64 A18 18 0 1 0 108 82 A14 14 0 1 1 90 64 Z" fill="#F3EEE3" opacity="0.35"></path>
+    </svg>
+  </div>
+
+  <!-- Light Mode Warm Ambient Lighting -->
+  <div aria-hidden="true" class="dark:hidden fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-28 -end-24 w-[480px] h-[480px] rounded-full bg-palestinian-red/10 blur-3xl"></div>
+    <div class="absolute top-1/2 -start-24 w-[460px] h-[460px] rounded-full bg-palestinian-green/10 blur-3xl"></div>
+  </div>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header class="site-header sticky top-4 z-40 px-gutter-md lg:px-gutter-lg">
+    <div class="nav-shell max-w-7xl mx-auto rounded-full bg-light-surface-container/80 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline dark:border-dark-outline shadow-[0_10px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.5)] px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <a href="#hero" class="site-brand flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-palestinian-red text-light-on-primary font-headline text-label-md shadow-[0_0_20px_rgba(217,45,58,0.45)]">HS</span>
+        <div class="flex flex-col">
+          <span class="font-headline text-label-lg tracking-tight whitespace-nowrap" data-i18n="brandName">Halima Seddik</span>
+          <span class="site-brand-sub font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted" data-i18n="brandSub">AI &amp; Data Science</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" data-i18n-aria="primaryNav" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#about" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navAbout">Identity</a>
+        <a href="#skills" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navSkills">Capabilities</a>
+        <a href="#projects" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navProjects">Projects</a>
+        <a href="#journal" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navJournal">Journal</a>
+        <a href="#activities" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navActivities">Activities</a>
+        <a href="#journey" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navExperience">Learning Journey</a>
+        <a href="#contact" class="font-label text-label-md hover:text-palestinian-red transition-colors duration-press-snap" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <button id="mobile-menu-button" type="button" aria-controls="mobile-navigation" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline dark:border-dark-outline">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+
+      <div class="site-header-controls flex items-center gap-gutter-sm">
+        <!-- Language Pill -->
+        <div role="group" aria-label="Language selector" data-i18n-aria="languageLabel" class="inline-flex rounded-full p-1 bg-light-surface dark:bg-dark-surface-container-highest border border-light-outline dark:border-dark-outline">
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full font-label text-label-sm bg-palestinian-red text-light-on-primary transition-colors">EN</button>
+          <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors">FR</button>
+          <button type="button" data-lang="ar" class="lang-btn px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors">AR</button>
+        </div>
+
+        <!-- Theme Toggle (Sun in Dark Mode, Moon in Light Mode) -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline hover:border-palestinian-red transition-colors duration-press-snap">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md">light_mode</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-navigation" aria-label="Mobile Navigation" data-i18n-aria="mobileNav" hidden class="lg:hidden max-w-7xl mx-auto mt-2 rounded-card bg-light-surface-container/95 dark:bg-dark-surface-container/95 backdrop-blur-md border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-1 shadow-[0_14px_40px_rgba(0,0,0,0.18)]">
+      <a href="#about" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navAbout">Identity</a>
+      <a href="#skills" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navSkills">Capabilities</a>
+      <a href="#projects" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navProjects">Projects</a>
+      <a href="#journal" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navJournal">Journal</a>
+      <a href="#activities" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navActivities">Activities</a>
+      <a href="#journey" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navExperience">Learning Journey</a>
+      <a href="#contact" class="px-4 py-3 rounded-full hover:bg-light-surface dark:hover:bg-dark-surface-container-highest" data-i18n="navContact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="relative z-10 min-h-[1024px] px-gutter-md lg:px-gutter-lg pt-gutter-lg pb-section-lg flex flex-col gap-section-sm max-w-7xl mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. ROUNDED CINEMATIC HERO STAGE -->
+    <section id="hero" class="relative overflow-hidden rounded-section border border-light-outline dark:border-dark-outline bg-charcoal-black text-warm-ivory shadow-[0_24px_60px_-15px_rgba(0,0,0,0.55)]">
+      <!-- Atmospheric Documentary Backdrop -->
+      <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
+        <div class="w-full h-full bg-gradient-to-br from-[#15171a] via-[#25201c] to-[#101a14]"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-midnight-night/90 via-charcoal-black/75 to-midnight-night/85"></div>
+        <!-- Subtle Keffiyeh Geometric Lattice -->
+        <svg class="absolute inset-0 w-full h-full opacity-[0.09] text-warm-ivory" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="keffiyeh-glass" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path d="M32 0 L64 32 L32 64 L0 32 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+              <circle cx="32" cy="32" r="1.5" fill="currentColor"></circle>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#keffiyeh-glass)"></rect>
+        </svg>
+        <svg class="absolute bottom-0 end-0 w-[42%] h-2/3 opacity-[0.12] text-warm-ivory" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 238h316M48 238v-76a54 54 0 0 1 108 0v76m-92 0v-72a38 38 0 0 1 76 0v72M185 238v-82a73 73 0 0 1 146 0v82m-112 0v-76a39 39 0 0 1 78 0v76" stroke="currentColor" stroke-width="2"/>
+          <path d="M202 83a56 56 0 0 1 112 0M258 26V9m-7 0h14" stroke="currentColor" stroke-width="2"/>
+          <path d="M0 250h360" stroke="currentColor" stroke-width="5" stroke-dasharray="2 13"/>
+        </svg>
+      </div>
+
+      <div class="relative z-10 p-gutter-lg lg:p-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
+        <!-- Left 7 Cols -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-warm-ivory/20 font-label text-label-sm text-warm-ivory">
+              <span class="w-2 h-2 rounded-full bg-palestinian-green"></span>
+              <span data-i18n="heroBadge">Cinematic Palestinian Night · AI &amp; Data Science</span>
+            </span>
+            <div aria-hidden="true" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container/60 border border-warm-ivory/15">
+              <span class="w-3 h-3 rounded-full bg-charcoal-black border border-warm-ivory/50"></span>
+              <span class="w-3 h-3 rounded-full bg-warm-ivory"></span>
+              <span class="w-3 h-3 rounded-full bg-palestinian-green"></span>
+              <span class="w-3 h-3 rounded-full bg-palestinian-red"></span>
+            </div>
+          </div>
+
+          <h1 data-design-text-token="display-xl" data-i18n="heroHeadline" class="font-headline text-display-xl-mobile lg:text-display-xl uppercase text-warm-ivory text-balance">
+            BUILDING INTELLIGENCE.<br>CREATING IMPACT.
+          </h1>
+
+          <p class="font-title text-title-md text-warm-ivory/90" data-i18n="heroSubtitle">
+            AI &amp; Data Science Student | Software Developer | AI Enthusiast
+          </p>
+
+          <p class="font-body text-body-lg text-warm-ivory/80 max-w-prose text-pretty" data-i18n="heroIntro">
+            I explore AI and data science through hands-on work, building practical applications that turn data and AI techniques into useful tools.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-palestinian-red text-light-on-primary font-headline text-label-lg shadow-[0_10px_28px_rgba(217,45,58,0.45)] hover:-translate-y-0.5 transition-transform duration-press-snap">
+              <span data-i18n="ctaExplore">Explore My Work</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-dark-surface-container/80 backdrop-blur-md text-warm-ivory border border-warm-ivory/25 font-headline text-label-lg hover:border-palestinian-green transition-colors duration-press-snap">
+              <span data-i18n="ctaContact">Contact Me</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Rounded Layered Portrait + Floating Glass Tags -->
+        <div class="col-span-12 lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm">
+            <!-- Soft Ambient Glow Behind Portrait -->
+            <div aria-hidden="true" class="absolute -inset-4 rounded-section bg-gradient-to-tr from-palestinian-red/30 via-transparent to-palestinian-green/30 blur-2xl"></div>
+
+            <figure class="relative rounded-section bg-dark-surface-container/80 backdrop-blur-md border border-warm-ivory/20 p-gutter-md shadow-[0_24px_50px_rgba(0,0,0,0.6)]">
+              <div class="overflow-hidden rounded-card border border-warm-ivory/15">
+                <div class="portrait-stage">
+                  <img
+                    src="./assets/images/illustrated-avatar.webp"
+                    alt="Illustration of a hijabi student working on a laptop"
+                    data-i18n-alt="portraitAlt"
+                    width="960"
+                    height="768"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async">
+                </div>
+              </div>
+              <figcaption class="pt-gutter-md flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-headline text-title-md text-warm-ivory">Halima Seddik</p>
+                  <p class="font-body text-body-sm text-warm-ivory/75" data-i18n="portraitSubtitle">AI &amp; Data Science · Software Development</p>
+                  <p class="portrait-note" data-i18n="portraitIllustration">Illustrated avatar</p>
+                </div>
+                <svg aria-hidden="true" width="30" height="30" viewBox="0 0 36 36" fill="none" class="text-palestinian-green shrink-0">
+                  <path d="M6 30 C14 22, 22 14, 30 6" stroke="currentColor" stroke-width="2"></path>
+                  <path d="M12 24 C10 19, 13 15, 16 18 C15 21, 14 23, 12 24 Z" fill="currentColor"></path>
+                  <path d="M19 17 C24 18, 26 14, 22 12 C20 14, 19 15, 19 17 Z" fill="currentColor"></path>
+                  <path d="M23 13 C21 9, 24 6, 27 9 C26 11, 25 12, 23 13 Z" fill="currentColor"></path>
+                </svg>
+              </figcaption>
+            </figure>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT & CAPABILITIES (Rounded Glassmorphic Split) -->
+    <section id="about" data-reveal class="grid grid-cols-12 gap-gutter-lg items-stretch">
+      <div class="theme-surface col-span-12 lg:col-span-5 rounded-card bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline dark:border-dark-outline p-gutter-xl shadow-[0_14px_40px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-palestinian-green/15 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm w-fit" data-i18n="aboutTag">01 / Identity &amp; Craft</span>
+          <h2 class="font-headline text-headline-lg text-balance" data-i18n="aboutTitle">Rooted in Heritage. Engineered for Tomorrow.</h2>
+          <p class="font-body text-body-md text-light-surface-muted dark:text-dark-surface-muted text-pretty" data-i18n="aboutBody">
+            AI &amp; Data Science student at ESTIN, with a strong foundation in computer science and software development. I enjoy building practical intelligent systems, exploring machine learning, and turning ideas into useful applications.
+          </p>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-highest border border-light-outline dark:border-dark-outline p-gutter-md">
+          <p class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted" data-i18n="educationLabel">Education</p>
+          <p class="font-title text-title-md mt-1">École Supérieure en Sciences et Technologies de l’Informatique et du Numérique (ESTIN)</p>
+          <p class="font-body text-body-sm text-light-surface-muted dark:text-dark-surface-muted mt-1" data-i18n="educationField">Artificial Intelligence &amp; Data Science · 2CS</p>
+        </div>
+      </div>
+
+      <div id="skills" class="theme-surface col-span-12 lg:col-span-7 rounded-card bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline dark:border-dark-outline p-gutter-xl shadow-[0_14px_40px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-palestinian-red/15 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm w-fit" data-i18n="skillsTag">02 / Technical Capabilities</span>
+          <h2 class="font-headline text-headline-lg" data-i18n="skillsTitle">AI, Data Science &amp; Engineering</h2>
+        </div>
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"></div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED PROJECTS (Rounded Premium Product Cards) -->
+    <section id="projects" data-reveal class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-palestinian-green/15 font-label text-label-sm mb-2" data-i18n="projectsTag">03 / Featured Projects</span>
+          <h2 class="font-headline text-display-lg-mobile lg:text-display-lg" data-i18n="projectsTitle">Selected Research &amp; Builds</h2>
+        </div>
+
+        <div role="group" aria-label="Filter projects" data-i18n-aria="filterLabel" class="inline-flex flex-wrap gap-2">
+          <button type="button" data-filter="all" aria-pressed="true" class="proj-filter px-4 py-2 rounded-full font-label text-label-md bg-palestinian-red text-light-on-primary transition-colors" data-i18n="filterAll">All</button>
+          <button type="button" data-filter="ai" aria-pressed="false" class="proj-filter px-4 py-2 rounded-full font-label text-label-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline" data-i18n="filterAi">AI &amp; Agents</button>
+          <button type="button" data-filter="data" aria-pressed="false" class="proj-filter px-4 py-2 rounded-full font-label text-label-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline" data-i18n="filterData">Data &amp; ML</button>
+        </div>
+      </div>
+      <div id="projects-grid" data-active-filter="all" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+    </section>
+
+    <section id="journal" data-reveal class="flex flex-col gap-gutter-lg">
+      <header class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-palestinian-green/15 font-label text-label-sm" data-i18n="journalEyebrow">AI Journal · Notes from practice</span>
+        <h2 tabindex="-1" class="font-headline text-display-lg-mobile lg:text-display-lg mt-gutter-sm" data-i18n="journalTitle">Ideas, experiments, and engineering notes.</h2>
+        <p class="max-w-3xl font-body text-body-md text-light-surface-muted dark:text-dark-surface-muted mt-gutter-sm" data-i18n="journalIntro">A growing collection of technical writing on AI, data science, and building practical systems.</p>
+        <div id="journal-featured" hidden class="mt-gutter-lg"></div>
+      </header>
+
+      <div id="journal-list-view" class="flex flex-col gap-gutter-lg">
+        <div id="journal-toolbar" hidden class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-md flex flex-col gap-gutter-md">
+          <label for="journal-search" class="sr-only" data-i18n="journalSearchLabel">Search articles</label>
+          <input id="journal-search" type="search" autocomplete="off" class="w-full rounded-full border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface px-4 py-3 font-body text-body-sm" data-i18n-placeholder="journalSearchPlaceholder" placeholder="Search titles, topics, or tags">
+          <div id="journal-categories" role="group" aria-label="Filter articles" data-i18n-aria="journalFilterLabel" class="flex flex-wrap gap-2"></div>
+        </div>
+        <p id="journal-empty-state" class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-xl text-light-surface-muted dark:text-dark-surface-muted" data-i18n="journalEmpty">No published articles yet. New writing will appear here when ready.</p>
+        <div id="journal-results-empty" hidden class="rounded-card border border-light-outline dark:border-dark-outline p-gutter-lg text-light-surface-muted dark:text-dark-surface-muted" data-i18n="journalNoResults">No articles match this search.</div>
+        <p id="journal-results-status" class="sr-only" aria-live="polite"></p>
+        <div id="journal-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"></div>
+      </div>
+
+      <div id="journal-reader" hidden>
+        <a href="#journal" class="inline-flex items-center gap-2 rounded-full border border-light-outline dark:border-dark-outline px-4 py-2 font-label text-label-md hover:border-palestinian-red" data-i18n="journalBack">← Back to Journal</a>
+        <article id="journal-reader-content" tabindex="-1" class="theme-surface mt-gutter-lg rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-md sm:p-gutter-xl"></article>
+      </div>
+    </section>
+
+    <section id="activities" data-reveal class="flex flex-col gap-gutter-lg">
+      <header class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-palestinian-green/15 font-label text-label-sm" data-i18n="activitiesEyebrow">04 / Activities &amp; Experiences</span>
+        <h2 tabindex="-1" class="font-headline text-display-lg-mobile lg:text-display-lg mt-gutter-sm" data-i18n="activitiesTitle">Participation, collaboration, and practice.</h2>
+        <p class="font-body text-body-md text-light-surface-muted dark:text-dark-surface-muted mt-gutter-sm" data-i18n="activitiesIntro">A curated record of confirmed activities, shared work, and lessons from experience.</p>
+      </header>
+
+      <div id="activities-list-view" class="flex flex-col gap-gutter-lg">
+        <div id="activities-toolbar" hidden class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-md flex flex-col gap-gutter-md">
+          <div id="activities-categories" role="group" aria-label="Filter activities" data-i18n-aria="activitiesFilterLabel" class="flex flex-wrap gap-2"></div>
+          <p id="activities-results-count" class="font-label text-label-sm text-light-surface-muted dark:text-dark-surface-muted"></p>
+        </div>
+        <p id="activities-empty-state" class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-xl text-light-surface-muted dark:text-dark-surface-muted" data-i18n="activitiesEmpty">No published activities yet. Confirmed experiences will appear here when ready.</p>
+        <div id="activities-results-empty" hidden class="rounded-card border border-light-outline dark:border-dark-outline p-gutter-lg text-light-surface-muted dark:text-dark-surface-muted" data-i18n="activitiesNoResults">No activities are available in this category.</div>
+        <p id="activities-results-status" class="sr-only" aria-live="polite"></p>
+        <div id="activities-grid" role="list" aria-label="Activity archive" data-i18n-aria="activitiesArchiveLabel" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"></div>
+      </div>
+
+      <div id="activities-detail-view" hidden>
+        <a href="#activities" class="inline-flex items-center gap-2 rounded-full border border-light-outline dark:border-dark-outline px-4 py-2 font-label text-label-md hover:border-palestinian-red" data-i18n="activitiesBack">← Back to Activities</a>
+        <article id="activity-detail-content" tabindex="-1" class="theme-surface mt-gutter-lg rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-md sm:p-gutter-xl"></article>
+      </div>
+    </section>
+
+    <section id="journey" data-reveal class="flex flex-col gap-gutter-lg scroll-mt-24">
+      <header class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-palestinian-green/15 font-label text-label-sm" data-i18n="journeyEyebrow">05 / Learning Journey</span>
+        <h2 tabindex="-1" class="font-headline text-display-lg-mobile lg:text-display-lg mt-gutter-sm" data-i18n="journeyTitle">Learning, one applied idea at a time.</h2>
+        <p class="max-w-3xl font-body text-body-md text-light-surface-muted dark:text-dark-surface-muted mt-gutter-sm" data-i18n="journeyIntro">A reflective view of my academic path, the ideas I am practicing, and the directions I hope to explore next.</p>
+      </header>
+
+      <p id="journey-empty-state" hidden class="theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-xl text-light-surface-muted dark:text-dark-surface-muted" data-i18n="journeyEmpty">No learning entries are published yet.</p>
+      <div id="journey-groups" class="journey-groups">
+        <section id="journey-academic-group" class="learning-group theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-lg">
+          <h3 id="journey-academic-heading" class="font-headline text-headline-sm" data-i18n="journeyAcademicHeading">Academic Journey</h3>
+          <ol id="journey-academic-list" class="learning-timeline mt-gutter-md" aria-labelledby="journey-academic-heading"></ol>
+        </section>
+        <section id="journey-milestones-group" class="learning-group theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-lg">
+          <h3 id="journey-milestones-heading" class="font-headline text-headline-sm" data-i18n="journeyMilestonesHeading">Technical Milestones</h3>
+          <ol id="journey-milestones-list" class="learning-timeline mt-gutter-md" aria-labelledby="journey-milestones-heading"></ol>
+        </section>
+        <section id="journey-exploring-group" class="learning-group theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-lg">
+          <h3 id="journey-exploring-heading" class="font-headline text-headline-sm" data-i18n="journeyExploringHeading">Currently Exploring</h3>
+          <ol id="journey-exploring-list" class="learning-timeline mt-gutter-md" aria-labelledby="journey-exploring-heading"></ol>
+        </section>
+        <section id="journey-direction-group" class="learning-group theme-surface rounded-card border border-light-outline dark:border-dark-outline bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 p-gutter-lg">
+          <h3 id="journey-direction-heading" class="font-headline text-headline-sm" data-i18n="journeyDirectionHeading">Future Direction</h3>
+          <ol id="journey-direction-list" class="learning-timeline mt-gutter-md" aria-labelledby="journey-direction-heading"></ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCE, CERTIFICATIONS & CONTACT -->
+    <section id="experience" data-reveal class="grid grid-cols-12 gap-gutter-lg items-stretch">
+      <div class="theme-surface col-span-12 lg:col-span-7 rounded-card bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col gap-gutter-md">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-palestinian-red/15 font-label text-label-sm w-fit" data-i18n="expTag">04 / Experience &amp; Education</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-highest border border-light-outline dark:border-dark-outline p-gutter-md">
+            <h3 class="font-headline text-title-md">ESTIN · 2CS</h3>
+            <p class="font-body text-body-sm text-light-surface-muted dark:text-dark-surface-muted mt-1" data-i18n="experienceField">Artificial Intelligence &amp; Data Science</p>
+          </div>
+          <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-highest border border-light-outline dark:border-dark-outline p-gutter-md">
+            <h3 class="font-headline text-title-md" data-i18n="academicFocusTitle">Academic Focus</h3>
+            <p class="font-body text-body-sm text-light-surface-muted dark:text-dark-surface-muted mt-1" data-i18n="academicFocusBody">Machine Learning · Data Science · Software Development</p>
+          </div>
+        </div>
+        <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-highest border border-light-outline dark:border-dark-outline p-gutter-md">
+          <h3 class="font-headline text-title-md" data-i18n="learningTitle">Continuous Learning</h3>
+          <p class="font-body text-body-sm text-light-surface-muted dark:text-dark-surface-muted mt-1" data-i18n="learningBody">Learning through hands-on projects, technical practice and structured study. Certificates are shown only after their exact title and issuer are verified.</p>
+        </div>
+      </div>
+
+      <div id="contact" class="theme-surface col-span-12 lg:col-span-5 rounded-card bg-light-surface-container-low/90 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col justify-between gap-gutter-md">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-palestinian-green/15 font-label text-label-sm w-fit" data-i18n="contactTag">05 / Connect</span>
+          <h2 class="font-headline text-headline-md mt-2" data-i18n="contactTitle">Let&#39;s Build Intelligent Systems.</h2>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="mailto:h_seddik@estin.dz" class="flex items-center justify-between px-4 py-3 rounded-full bg-palestinian-red text-light-on-primary font-label text-label-md">
+            <span>h_seddik@estin.dz</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+          </a>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <a href="https://github.com/HalimaaSeddik" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-highest border border-light-outline dark:border-dark-outline font-label text-label-md">GitHub</a>
+            <a href="https://www.linkedin.com/in/halima-seddik-929879299/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-palestinian-green text-light-on-secondary font-label text-label-md">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg pb-gutter-lg">
+    <a href="./LICENSES_AND_CREDITS.md" data-i18n="creditsLabel" class="inline-flex items-center gap-1 font-label text-label-md text-light-surface-muted dark:text-dark-surface-muted hover:text-palestinian-red">Credits &amp; licenses</a>
+  </footer>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/app.js"></script>
+
+
+</body></html>
