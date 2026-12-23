@@ -71,7 +71,7 @@ This repository contains my personal portfolio website.
 - Multilingual: English, French, and Arabic.
 - Responsive design.
 - Dark and light themes.
-- Project showcases, verified certifications, activities, and learning journey.
+- Project showcases with optional live demos, verified certifications, activities, and learning journey.
 - Palestinian-inspired visual identity.
 
 Built with: HTML · CSS · JavaScript · Tailwind CSS

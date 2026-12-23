@@ -111,7 +111,7 @@
       architectureLabel: "Architecture",
       resultsLabel: "Results",
       repositoryLabel: "Repository",
-      demoLabel: "Live demo",
+      demoLabel: "Live Demo",
       activityContributionLabel: "My contribution",
       activityLessonsLabel: "Lessons learned",
       certificationsEyebrow: "Verified credentials",
@@ -273,7 +273,7 @@
       architectureLabel: "Architecture",
       resultsLabel: "Résultats",
       repositoryLabel: "Dépôt",
-      demoLabel: "Démo",
+      demoLabel: "Démo en direct",
       activityContributionLabel: "Ma contribution",
       activityLessonsLabel: "Leçons retenues",
       certificationsEyebrow: "Titres vérifiés",
@@ -874,6 +874,18 @@
     }).join("");
   }
 
+  function safeProjectUrl(rawUrl) {
+    if (typeof rawUrl !== "string" || !rawUrl.trim()) return null;
+    try {
+      const url = new URL(rawUrl, document.baseURI);
+      if (url.username || url.password ||
+          (url.protocol !== "https:" && url.protocol !== "http:")) return null;
+      return { href: url.href, external: url.origin !== window.location.origin };
+    } catch (error) {
+      return null;
+    }
+  }
+
   function openProjectDetails(projectId, language) {
     const project = (content.projects || []).find(function (item) { return item.id === projectId; });
     if (!project) return;
@@ -904,9 +916,29 @@
       return "<div><h3 class=\"font-headline text-title-md\">" + escapeHtml(ui(labelKey, language)) + '</h3><p class="font-body text-body-sm text-light-surface-muted dark:text-dark-surface-muted mt-1">' + escapeHtml(translated) + "</p></div>";
     };
 
+    const repositoryUrl = safeProjectUrl(project.repository);
+    const demoUrl = safeProjectUrl(project.demoUrl);
+    const hasDemoUrl = project.demoUrl !== undefined && project.demoUrl !== null &&
+      !(typeof project.demoUrl === "string" && !project.demoUrl.trim());
+    if (hasDemoUrl && !demoUrl) {
+      console.warn("Ignoring an invalid project demo URL.", project.id);
+    }
+    const externalAttributes = function (link) {
+      return link.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    };
     const links = [
-      project.repository ? '<a href="' + escapeHtml(project.repository) + '" target="_blank" rel="noopener noreferrer" class="inline-flex px-4 py-2 rounded-full bg-palestinian-red text-white font-label text-label-md">' + escapeHtml(ui("repositoryLabel", language)) + "</a>" : "",
-      project.demo ? '<a href="' + escapeHtml(project.demo) + '" target="_blank" rel="noopener noreferrer" class="inline-flex px-4 py-2 rounded-full border border-light-outline dark:border-dark-outline font-label text-label-md">' + escapeHtml(ui("demoLabel", language)) + "</a>" : ""
+      repositoryUrl
+        ? '<a href="' + escapeHtml(repositoryUrl.href) + '"' + externalAttributes(repositoryUrl) +
+          ' class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-palestinian-red text-white font-label text-label-md transition-colors hover:bg-palestinian-red/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-palestinian-red">' +
+          '<span class="material-symbols-outlined" aria-hidden="true">code</span>' +
+          escapeHtml(ui("repositoryLabel", language)) + "</a>"
+        : "",
+      demoUrl
+        ? '<a href="' + escapeHtml(demoUrl.href) + '"' + externalAttributes(demoUrl) +
+          ' class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-palestinian-green text-light-on-secondary font-label text-label-md transition-colors hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-palestinian-green">' +
+          '<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>' +
+          escapeHtml(ui("demoLabel", language)) + "</a>"
+        : ""
     ].join("");
 
     dialog.innerHTML =

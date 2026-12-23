@@ -32,6 +32,8 @@ window.PORTFOLIO_CONTENT = {
       ]
     }
   ],
+  // Projects keep their repository URL; add demoUrl only for a real, available
+  // HTTP(S) demonstration. The Live Demo action is omitted when it is absent or invalid.
   projects: [
     {
       id: "videomind-ai",
@@ -80,7 +82,7 @@ window.PORTFOLIO_CONTENT = {
       lessons: {},
       technologies: ["Python", "Groq API", "Pydantic", "RAG"],
       repository: "https://github.com/HalimaaSeddik/VideoMind-Ai",
-      demo: null,
+      demoUrl: "https://videominddai.netlify.app/",
       metrics: []
     },
     {
